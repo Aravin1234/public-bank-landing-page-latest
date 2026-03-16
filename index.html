@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Bank — Secure Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-layout">
+    <div class="auth-brand">
+      <div class="brand-content">
+        <div class="brand-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="14" fill="white" fill-opacity="0.15"/>
+            <path d="M12 32V22l12-8 12 8v10H12z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="20" y="26" width="8" height="6" rx="1" fill="white" fill-opacity="0.8"/>
+            <path d="M8 22l16-11 16 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">Public Bank</h1>
+        <p class="brand-tagline">Secure Banking at Your Fingertips</p>
+        <div class="brand-features">
+          <div class="brand-feature"><span class="feature-dot"></span>Real-time balance tracking</div>
+          <div class="brand-feature"><span class="feature-dot"></span>Multi-account management</div>
+          <div class="brand-feature"><span class="feature-dot"></span>Full transaction history</div>
+          <div class="brand-feature"><span class="feature-dot"></span>Grievance redressal portal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-card">
+
+        <!-- LOGIN FORM -->
+        <div id="loginPanel">
+          <div class="auth-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to your account</p>
+          </div>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input type="text" id="loginUsername" autocomplete="username" placeholder="Enter your username" required>
+              <span class="field-error" id="loginUsernameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Toggle password visibility">
+                  <svg class="eye-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10S4 4 10 4s9 6 9 6-3 6-9 6-9-6-9-6z"/><circle cx="10" cy="10" r="2.5"/></svg>
+                </button>
+              </div>
+              <span class="field-error" id="loginPasswordError"></span>
+            </div>
+            <div class="form-error hidden" id="loginError"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="registerPanel" class="hidden">
+          <div class="auth-header">
+            <h2>Create account</h2>
+            <p>Join Public Bank today</p>
+          </div>
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regUsername">Username</label>
+              <input type="text" id="regUsername" autocomplete="username" placeholder="Choose a username (min. 3 chars)" required minlength="3">
+              <span class="field-error" id="regUsernameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email address</label>
+              <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com" required>
+              <span class="field-error" id="regEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="regPassword" autocomplete="new-password" placeholder="Min. 6 characters" required minlength="6">
+                <button type="button" class="toggle-password" data-target="regPassword" aria-label="Toggle password visibility">
+                  <svg class="eye-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10S4 4 10 4s9 6 9 6-3 6-9 6-9-6-9-6z"/><circle cx="10" cy="10" r="2.5"/></svg>
+                </button>
+              </div>
+              <span class="field-error" id="regPasswordError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password</label>
+              <input type="password" id="regConfirm" autocomplete="new-password" placeholder="Repeat your password" required>
+              <span class="field-error" id="regConfirmError"></span>
+            </div>
+            <div class="form-error hidden" id="registerError"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

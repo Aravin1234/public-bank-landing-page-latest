@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Bank — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <svg class="nav-logo-icon" width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="12" fill="var(--primary)"/>
+          <path d="M12 32V22l12-8 12 8v10H12z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="20" y="26" width="8" height="6" rx="1" fill="white" fill-opacity="0.9"/>
+          <path d="M8 22l16-11 16 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-brand-name">Public Bank</span>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#" class="nav-link active" data-page="home" role="menuitem">Home</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="account-status" role="menuitem">Account Status</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="manage-accounts" role="menuitem">Manage Accounts</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="transactions" role="menuitem">Transactions</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="corporate" role="menuitem">Corporate</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="grievance" role="menuitem">Grievance</a></li>
+        <li role="none"><a href="#" class="nav-link" data-page="careers" role="menuitem">Careers</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span class="user-greeting" id="currentUser"></span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="dashboard-container">
+    <main class="main-content" id="mainContent">
+
+      <!-- HOME PAGE -->
+      <div id="home" class="page active">
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+            <div class="carousel-slides" id="carouselSlides">
+              <div class="carousel-slide active">
+                <div class="carousel-placeholder" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">
+                  <div class="slide-illustration">🏦</div>
+                </div>
+                <div class="carousel-caption">
+                  <h2>Banking Made Simple</h2>
+                  <p>Access all your banking needs in one place</p>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="carousel-placeholder" style="background:linear-gradient(135deg,#065f46,#10b981)">
+                  <div class="slide-illustration">💰</div>
+                </div>
+                <div class="carousel-caption">
+                  <h2>Grow Your Savings</h2>
+                  <p>Start your savings journey with competitive interest rates</p>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="carousel-placeholder" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">
+                  <div class="slide-illustration">🛡️</div>
+                </div>
+                <div class="carousel-caption">
+                  <h2>Multiple Account Options</h2>
+                  <p>Savings, Current, Fixed Deposit and more</p>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="carousel-placeholder" style="background:linear-gradient(135deg,#b45309,#f59e0b)">
+                  <div class="slide-illustration">📞</div>
+                </div>
+                <div class="carousel-caption">
+                  <h2>24/7 Customer Support</h2>
+                  <p>We're here to help you anytime, anywhere</p>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="carousel-placeholder" style="background:linear-gradient(135deg,#be123c,#fb7185)">
+                  <div class="slide-illustration">💳</div>
+                </div>
+                <div class="carousel-caption">
+                  <h2>Loans &amp; Insurance</h2>
+                  <p>Get the best deals on loans and insurance products</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous slide">&#8249;</button>
+            <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next slide">&#8250;</button>
+            <div class="carousel-indicators" id="carouselIndicators" role="tablist" aria-label="Carousel navigation"></div>
+          </div>
+        </div>
+        <div class="home-content">
+          <div class="features-grid">
+            <div class="feature-card" onclick="window.dashboardManager.switchPage('account-status')" role="button" tabindex="0">
+              <div class="feature-icon">🏦</div>
+              <h3>Bank Status</h3>
+              <p>Check your account balance and transaction history instantly</p>
+            </div>
+            <div class="feature-card" onclick="window.dashboardManager.switchPage('transactions')" role="button" tabindex="0">
+              <div class="feature-icon">💰</div>
+              <h3>Transactions</h3>
+              <p>Deposit, withdraw, and track all your money movements</p>
+            </div>
+            <div class="feature-card" onclick="window.dashboardManager.switchPage('manage-accounts')" role="button" tabindex="0">
+              <div class="feature-icon">⚙️</div>
+              <h3>Manage Accounts</h3>
+              <p>Create, edit, and organise all your bank accounts</p>
+            </div>
+            <div class="feature-card" onclick="window.dashboardManager.switchPage('grievance')" role="button" tabindex="0">
+              <div class="feature-icon">📩</div>
+              <h3>Grievance</h3>
+              <p>Raise a complaint and we'll resolve it promptly</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT STATUS PAGE -->
+      <div id="account-status" class="page">
+        <div class="page-header">
+          <h2>Account Status</h2>
+          <p>View your account information and balances</p>
+        </div>
+        <div class="account-cards" id="primaryAccountCards">
+          <!-- Populated by JS -->
+        </div>
+        <div class="accounts-list">
+          <h3>All Accounts</h3>
+          <div id="accountsContainer"></div>
+        </div>
+      </div>
+
+      <!-- MANAGE ACCOUNTS PAGE -->
+      <div id="manage-accounts" class="page">
+        <div class="page-header">
+          <h2>Manage Accounts</h2>
+          <p>Create, update, or delete your accounts</p>
+        </div>
+        <div class="crud-section">
+          <div class="crud-form">
+            <h3 id="formTitle">Create New Account</h3>
+            <form id="accountForm" novalidate>
+              <input type="hidden" id="accountId">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="accountName">Account Name</label>
+                  <input type="text" id="accountName" placeholder="e.g., Savings Account" required maxlength="60">
+                  <span class="field-error" id="accountNameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="accountType">Account Type</label>
+                  <select id="accountType" required>
+                    <option value="">Select Type</option>
+                    <option value="Savings">Savings</option>
+                    <option value="Current">Current</option>
+                    <option value="Fixed Deposit">Fixed Deposit</option>
+                    <option value="Recurring Deposit">Recurring Deposit</option>
+                  </select>
+                  <span class="field-error" id="accountTypeError"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="accountNumber">Account Number</label>
+                  <input type="text" id="accountNumber" placeholder="e.g., 1234567890" required maxlength="20" pattern="[0-9]{6,20}">
+                  <span class="field-error" id="accountNumberError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="balance">Initial Balance (₹)</label>
+                  <input type="number" id="balance" step="0.01" min="0" max="99999999" placeholder="0.00" required>
+                  <span class="field-error" id="balanceError"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="description">Description <span class="optional">(optional)</span></label>
+                <textarea id="description" rows="3" placeholder="Optional description" maxlength="200"></textarea>
+              </div>
+              <div class="form-error hidden" id="accountFormError"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Create Account</button>
+                <button type="button" class="btn btn-secondary hidden" id="cancelBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="crud-list">
+            <h3>Your Accounts</h3>
+            <div class="table-wrapper">
+              <table class="accounts-table" aria-label="Accounts list">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Account No.</th>
+                    <th>Balance</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS PAGE -->
+      <div id="transactions" class="page">
+        <div class="page-header">
+          <h2>Transactions</h2>
+          <p>Record and review all your transactions</p>
+        </div>
+        <div class="transactions-section">
+          <div class="transaction-form">
+            <h3>Add Transaction</h3>
+            <form id="transactionForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="transAccount">Select Account</label>
+                  <select id="transAccount" required>
+                    <option value="">Select Account</option>
+                  </select>
+                  <span class="field-error" id="transAccountError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="transType">Transaction Type</label>
+                  <select id="transType" required>
+                    <option value="">Select Type</option>
+                    <option value="Deposit">Deposit</option>
+                    <option value="Withdrawal">Withdrawal</option>
+                  </select>
+                  <span class="field-error" id="transTypeError"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="transAmount">Amount (₹)</label>
+                  <input type="number" id="transAmount" step="0.01" min="0.01" max="99999999" placeholder="0.00" required>
+                  <span class="field-error" id="transAmountError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="transDate">Date</label>
+                  <input type="date" id="transDate" required>
+                  <span class="field-error" id="transDateError"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="transDescription">Description <span class="optional">(optional)</span></label>
+                <textarea id="transDescription" rows="2" placeholder="Transaction description" maxlength="200"></textarea>
+              </div>
+              <div class="form-error hidden" id="transFormError"></div>
+              <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+            </form>
+          </div>
+          <div class="transactions-list">
+            <div class="transactions-list-header">
+              <h3>Transaction History</h3>
+              <div class="trans-filter">
+                <select id="transFilter">
+                  <option value="all">All</option>
+                  <option value="Deposit">Deposits</option>
+                  <option value="Withdrawal">Withdrawals</option>
+                </select>
+              </div>
+            </div>
+            <div id="transactionsContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORPORATE PAGE -->
+      <div id="corporate" class="page">
+        <div class="page-header">
+          <h2>Corporate Banking</h2>
+          <p>Comprehensive banking solutions for businesses</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-icon">🏢</div>
+            <h3>Our Corporate Services</h3>
+            <ul class="service-list">
+              <li>Corporate Accounts &amp; Cash Management</li>
+              <li>Trade Finance &amp; Foreign Exchange</li>
+              <li>Working Capital Finance</li>
+              <li>Term Loans &amp; Project Finance</li>
+              <li>Corporate Credit Cards</li>
+              <li>Online Banking for Businesses</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">⭐</div>
+            <h3>Why Choose Public Bank?</h3>
+            <p>We understand the unique needs of businesses and offer tailored solutions to help you grow. Our corporate banking team is dedicated to providing exceptional service and support to enterprises of all sizes.</p>
+            <a href="#" class="btn btn-primary" style="margin-top:16px;display:inline-block;width:auto" onclick="window.dashboardManager.switchPage('grievance');return false;">Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRIEVANCE PAGE -->
+      <div id="grievance" class="page">
+        <div class="page-header">
+          <h2>Grievance Redressal</h2>
+          <p>We're here to help resolve your concerns</p>
+        </div>
+        <div class="grievance-content">
+          <div class="grievance-form-section">
+            <h3>File a Grievance</h3>
+            <form id="grievanceForm" novalidate>
+              <div class="form-group">
+                <label for="grievanceType">Type of Grievance</label>
+                <select id="grievanceType" required>
+                  <option value="">Select Type</option>
+                  <option value="Account Related">Account Related</option>
+                  <option value="Transaction Issue">Transaction Issue</option>
+                  <option value="Loan Related">Loan Related</option>
+                  <option value="Service Complaint">Service Complaint</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="grievanceTypeError"></span>
+              </div>
+              <div class="form-group">
+                <label for="grievanceSubject">Subject</label>
+                <input type="text" id="grievanceSubject" placeholder="Brief description of your issue" required maxlength="120">
+                <span class="field-error" id="grievanceSubjectError"></span>
+              </div>
+              <div class="form-group">
+                <label for="grievanceDescription">Description</label>
+                <textarea id="grievanceDescription" rows="6" placeholder="Please provide detailed information about your grievance" required maxlength="1000"></textarea>
+                <span class="field-error" id="grievanceDescriptionError"></span>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Grievance</button>
+            </form>
+          </div>
+          <div class="grievance-info-section">
+            <h3>Contact Information</h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <span class="contact-label">Customer Care</span>
+                <span class="contact-value">1800-000-1234</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">support&#64;publicbank.in</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Address</span>
+                <span class="contact-value">Public Bank Head Office, Banking Street, Financial District</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Working Hours</span>
+                <span class="contact-value">Mon–Sat, 9 AM – 6 PM</span>
+              </div>
+            </div>
+            <div class="grievance-history" id="grievanceHistory"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAREERS PAGE -->
+      <div id="careers" class="page">
+        <div class="page-header">
+          <h2>Careers at Public Bank</h2>
+          <p>Join our team and build your career with us</p>
+        </div>
+        <div class="careers-intro">
+          <p>Public Bank is committed to fostering a culture of innovation, growth, and excellence. We offer competitive compensation, comprehensive benefits, and opportunities for professional development.</p>
+        </div>
+        <div class="job-openings">
+          <h3>Current Openings</h3>
+          <div class="job-grid">
+            <div class="job-card">
+              <div class="job-tag">Sales</div>
+              <h4>Relationship Manager</h4>
+              <div class="job-meta">
+                <span>📍 Multiple Locations</span>
+                <span>💼 2–5 years</span>
+              </div>
+              <p>Build and maintain relationships with high-net-worth clients across our branch network.</p>
+              <button class="btn btn-primary btn-sm" onclick="window.showToast('Application feature coming soon!','info')">Apply Now</button>
+            </div>
+            <div class="job-card">
+              <div class="job-tag">Technology</div>
+              <h4>Software Developer</h4>
+              <div class="job-meta">
+                <span>📍 IT Hub, Bangalore</span>
+                <span>💼 3–7 years</span>
+              </div>
+              <p>Build robust banking systems and drive digital transformation initiatives.</p>
+              <button class="btn btn-primary btn-sm" onclick="window.showToast('Application feature coming soon!','info')">Apply Now</button>
+            </div>
+            <div class="job-card">
+              <div class="job-tag">Support</div>
+              <h4>Customer Service Executive</h4>
+              <div class="job-meta">
+                <span>📍 Call Centre, Mumbai</span>
+                <span>💼 1–3 years</span>
+              </div>
+              <p>Provide exceptional service to our customers across voice and digital channels.</p>
+              <button class="btn btn-primary btn-sm" onclick="window.showToast('Application feature coming soon!','info')">Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="accounts.js"></script>
+  <script src="transactions.js"></script>
+  <script src="carousel.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
